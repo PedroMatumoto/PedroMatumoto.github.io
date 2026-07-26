@@ -171,7 +171,7 @@ export const boulderData = {
     { date: "2026-07-26", gym: "República dos Macacos - SP", topSends: ["V3", "V2", "V2", "V2", "V2", "V2", "V2", "V1", "V0"],
  notes: "Sessão focada em fazer rotas não feitas, avanços com controle de pé e primeira V3, jogada de pé na altura do ombro" },
     { date: "2026-07-23", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V1", "V1", "V1", "V1", "V1", "V1", "V0"],
- notes: "Sessão focada em firmar movimento com os pés em rotas V2" },
+ notes: "Sessão focada em firmar movimento com os pés em rotas V2, mais confiança" },
     { date: "2026-07-18", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V1", "V1", "V1", "V0"],
  notes: "Sessão focada em ganhar mais confiança tentando movimentos novos, tentando rotas V3" },
     { date: "2026-07-16", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V0"],
