@@ -7,15 +7,18 @@ export const metadata: Metadata = {
   description: "Backlog de animes, mangás, jogos e filmes.",
 };
 
-const styleMap = {
+const styleMap: Record<string, { accent: string; border: string; bg: string; href: string }> = {
   animes: { accent: "text-sky-600", border: "border-sky-200", bg: "bg-sky-50", href: "/hobbies/backlog/animes" },
   mangas: { accent: "text-rose-600", border: "border-rose-200", bg: "bg-rose-50", href: "/hobbies/backlog/mangas" },
   jogos: { accent: "text-emerald-600", border: "border-emerald-200", bg: "bg-emerald-50", href: "/hobbies/backlog/jogos" },
   filmes: { accent: "text-amber-600", border: "border-amber-200", bg: "bg-amber-50", href: "/hobbies/backlog/filmes" },
-} as const;
+};
 
 export default function BacklogIndexPage() {
-  const sections = Object.entries(mediaBacklogData) as Array<keyof typeof mediaBacklogData extends infer K ? [K & keyof typeof mediaBacklogData, (typeof mediaBacklogData)[K & keyof typeof mediaBacklogData]] : never>;
+  const sections = Object.entries(mediaBacklogData) as Array<[
+    keyof typeof mediaBacklogData,
+    (typeof mediaBacklogData)[keyof typeof mediaBacklogData]
+  ]>;
 
   return (
     <main className="min-h-screen bg-stone-50 pt-20 pb-24 px-6">

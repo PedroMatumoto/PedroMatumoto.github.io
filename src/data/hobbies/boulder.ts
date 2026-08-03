@@ -1,0 +1,199 @@
+
+export type BoulderGrade = "V0" | "V1" | "V2" | "V3" | "V4" | "V5" | "V6" | "V7" | "V8+"
+  | "Branco" | "Rosa" | "Azul" | "Verde" | "Vermelho" | "Preto";
+
+/** Gyms that use a color-based grading system instead of V-grades. */
+export const colorGradeGyms = ["FABRICA Escalada Chacara - SP", "FABRICA Escalada Vila - SP"];
+
+/** Color grades ordered from easiest to hardest. */
+export const colorGradeOrder: BoulderGrade[] = ["Branco", "Rosa", "Azul", "Verde", "Vermelho", "Preto"];
+
+export interface BoulderSession {
+  date: string; // ISO date
+  gym: string;
+  topSends: BoulderGrade[];
+  notes?: string;
+}
+
+export interface BoulderProject {
+  name: string;
+  grade: BoulderGrade;
+  gym: string;
+  status: "projecting" | "sent" | "abandoned"| "archived";
+  attempts: number;
+  sentDate?: string;
+  /** Photo URLs or local paths under /public, e.g. "/images/boulder/route/1.jpg" */
+  photos?: string[];
+  notes?: string;
+}
+
+export const boulderData = {
+  gyms: ["República dos Macacos - SP", "FABRICA Escalada Chacara - SP", "FABRICA Escalada Vila - SP"],
+  projects: [
+    {
+      name: "Slab vermelho",
+      grade: "Azul",
+      gym: "FABRICA Escalada Vila - SP",
+      status: "projecting",
+      attempts: 7,
+      photos: ["/images/bouldering/azul-pinch-claro.jpg"],
+      notes: "Faltando técnica pra puxar na direção certa, falta força pra segurar a penúltima agarra",
+    },
+    {
+      name: "Pinch Claro",
+      grade: "Azul",
+      gym: "FABRICA Escalada Vila - SP",
+      status: "projecting",
+      attempts: 2,
+      photos: ["/images/bouldering/azul-pinch-claro.jpg"],
+      notes: "Problemas para começar a rota",
+    },
+    {
+      name: "Pinch Dinamico",
+      grade: "Azul",
+      gym: "FABRICA Escalada Vila - SP",
+      status: "projecting",
+      attempts: 4,
+      photos: ["/images/bouldering/azul-dinamico-roxo.jpg"],
+      notes: "",
+    },
+    {
+      name: "Dyno Lilas",
+      grade: "V3",
+      gym: "República dos Macacos - SP",
+      status: "projecting",
+      attempts: 2,
+      photos: ["/images/bouldering/dyno-lilas.jpg"],
+      notes: "",
+    },
+    {
+      name: "Dyno Laranja",
+      grade: "V2",
+      gym: "República dos Macacos - SP",
+      status: "projecting",
+      attempts: 10,
+      photos: ["/images/bouldering/dyno-laranja.jpg"],
+      notes: "",
+    },
+    {
+      name: "Pendurado vermelho",
+      grade: "Azul",
+      gym: "FABRICA Escalada Chacara - SP",
+      status: "archived",
+      attempts: 3,
+      photos: ["/images/bouldering/vermelho-pendurado.jpg"],
+      notes: "",
+    },
+    {
+      name: "Sloper Preta",
+      grade: "Azul",
+      gym: "FABRICA Escalada Chacara - SP",
+      status: "archived",
+      attempts: 3,
+      photos: ["/images/bouldering/bolas-preta-vermelha.jpg"],
+      notes: "",
+    },
+    {
+      name: "Pendurado Branco",
+      grade: "Azul",
+      gym: "FABRICA Escalada Chacara - SP",
+      status: "archived",
+      attempts: 3,
+      photos: ["/images/bouldering/branco-movimento.jpg"],
+      notes: "Faltou força pro último movimento",
+    },
+    {
+      name: "Pinch Amarela",
+      grade: "V3",
+      gym: "República dos Macacos - SP",
+      status: "projecting",
+      attempts: 6,
+      photos: ["/images/bouldering/v3-pinch-amarela.jpg"],
+      notes: "Falta movimento para apoiar os pés.",
+    },
+    {
+      name: "Abaolado roxo",
+      grade: "V2",
+      gym: "República dos Macacos - SP",
+      status: "sent",
+      attempts: 12,
+      photos: ["/images/bouldering/v2-roxa-abaolado.jpg"],
+      notes: "",
+    },
+    {
+      name: "Pinch amarelo com negativo no meio",
+      grade: "V2",
+      gym: "República dos Macacos - SP",
+      status: "archived",
+      attempts: 13,
+      photos: ["/images/bouldering/v2-amarela-pinch.jpg"],
+      notes: "A virada pra mudar de parede precisa de mais força nos dedos.",
+    },
+    {
+      name: "Dyno verde com negativo",
+      grade: "V2",
+      gym: "República dos Macacos - SP",
+      status: "archived",
+      attempts: 7,
+      photos: ["/images/bouldering/v2-vira-lado.jpg"],
+      notes: "Faltou força e confiança para o movimento. Preciso praticar o timing do dyno em blocos mais fáceis e trabalhar a força explosiva.",
+    },
+    {
+      name: "Pinch laranja",
+      grade: "V2",
+      gym: "República dos Macacos - SP",
+      status: "sent",
+      attempts: 5,
+      photos: ["/images/bouldering/v1-branca-negativo.jpg"],
+      notes: "",
+    },
+    {
+      name: "Jug com negativo branco",
+      grade: "V1",
+      gym: "República dos Macacos - SP",
+      status: "sent",
+      attempts: 10,
+      photos: ["/images/bouldering/v1-branca-negativo.jpg"],
+      notes: "Falta colocar os pés e grip pra segurar o jug com força pra ir pras últimas agarras.",
+    },
+    {
+      name: "Crimp preta",
+      grade: "V1",
+      gym: "República dos Macacos - SP",
+      status: "archived",
+      attempts: 8,
+      photos: ["/images/bouldering/v1-preta-forca.jpg"],
+      notes: "Faltou força na penúltima agarra. Grip pra subir ainda é um desafio, mas o movimento em si é tranquilo. Preciso focar em fortalecer os dedos e melhorar a técnica de pés para compensar a falta de força.",
+    },
+  ] as BoulderProject[],
+  recentSessions: [
+    { date: "2026-07-26", gym: "República dos Macacos - SP", topSends: ["V3", "V2", "V2", "V2", "V2", "V2", "V2", "V1", "V0"],
+ notes: "Sessão focada em fazer rotas não feitas, avanços com controle de pé e primeira V3, jogada de pé na altura do ombro" },
+    { date: "2026-07-23", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V1", "V1", "V1", "V1", "V1", "V1", "V0"],
+ notes: "Sessão focada em firmar movimento com os pés em rotas V2, mais confiança" },
+    { date: "2026-07-18", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V1", "V1", "V1", "V0"],
+ notes: "Sessão focada em ganhar mais confiança tentando movimentos novos, tentando rotas V3" },
+    { date: "2026-07-16", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V0"],
+ notes: "Sessão focada em resistência" },
+    { date: "2026-07-11", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V1", "V1", "V1", "V1", "V1", "V1", "V0"],
+ notes: "Sessão focada em flag e equilíbrio, V2 puxada feita, tentando slabs com mais consistência" },
+    { date: "2026-07-09", gym: "FABRICA Escalada Vila - SP", topSends: ["Azul", "Azul", "Azul", "Rosa", "Rosa", "Rosa", "Rosa"],
+ notes: "Foco em sessão com slab, negativo e movimentos dinâmicos" },
+    { date: "2026-07-04", gym: "FABRICA Escalada Vila - SP", topSends: ["Azul", "Azul", "Azul", "Azul", "Rosa", "Rosa", "Rosa", "Rosa", "Rosa", "Rosa", "Rosa", "Rosa"],
+ notes: "Rotas mais voltadas para equilíbrio, pinch azul tier 3" },
+    { date: "2026-07-01", gym: "FABRICA Escalada Chacara - SP", topSends: ["Azul", "Azul", "Azul", "Azul", "Azul", "Azul", "Azul", "Rosa", "Rosa"],
+ notes: "Primeiras rotas mais voltadas para equilíbrio, pinch com troca de pé flashada" },
+    { date: "2026-06-27", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V2", "V2", "V1", "V1", "V1", "V0"],
+ notes: "Sessão focada em fazer novas rotas, V2, em negativo agudo" },
+    { date: "2026-06-21", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V1", "V1", "V1","V1"], notes: "Primeira sessão com dyno e pinches, novos V2" },
+    { date: "2026-06-19", gym: "FABRICA Escalada Chacara - SP", topSends: ["Azul","Azul","Azul","Azul","Rosa","Rosa","Rosa","Rosa","Branco","Branco"], notes: "Primeira sessão na FABRICA Escalada Chacara - SP" },
+    { date: "2026-06-15", gym: "República dos Macacos - SP", topSends: ["V2", "V1", "V1", "V1", "V1", "V0"], notes: "Sessão focada em tentar novas rotas e fazer a primeira V3" },
+    { date: "2026-05-31", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V2", "V1", "V1", "V1", "V1", "V1", "V1", "V0", "V0"], notes: "Sessão focada em refazer movimentos e melhorar técnica" },
+    { date: "2026-05-26", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V1", "V0", "V0", "V0", "V0"], notes: "V2 abaolado e V2 laranja feitos" },
+    { date: "2026-05-20", gym: "República dos Macacos - SP", topSends: ["V2", "V1", "V1", "V1", "V1"], notes: "V2 pinch e V2 abaolado faltando a última agarra, V2 laranja faltando controle das pernas, sessão focada em V2" },
+    { date: "2026-05-16", gym: "República dos Macacos - SP", topSends: ["V2", "V1", "V1", "V1"], notes: "Sessão mais longa até agora" },
+    { date: "2026-05-06", gym: "República dos Macacos - SP", topSends: ["V2", "V1", "V1", "V1"], notes: "Primeiro V2 e V1 com heel hook" },
+    { date: "2026-04-15", gym: "República dos Macacos", topSends: ["V1", "V1", "V1", "V0", "V0"]},
+    { date: "2026-04-11", gym: "República dos Macacos - SP", topSends: ["VO", "V0", "V0", "V0","V0"] },
+  ] as BoulderSession[],
+};
