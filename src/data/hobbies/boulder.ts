@@ -61,7 +61,7 @@ export const boulderData = {
       name: "Dyno Lilas",
       grade: "V3",
       gym: "República dos Macacos - SP",
-      status: "projecting",
+      status: "archived",
       attempts: 2,
       photos: ["/images/bouldering/dyno-lilas.jpg"],
       notes: "",
@@ -167,6 +167,8 @@ export const boulderData = {
     },
   ] as BoulderProject[],
   recentSessions: [
+    { date: "2026-08-13", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V2", "V2", "V1", "V1"],
+ notes: "Tentativa de rota mais longa V2, com bastante mobilidade e nova rota com girada de ombro V2 feita" },
     { date: "2026-08-07", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V2", "V2"],
  notes: "Sessão focada em fazer rotas não feitas pra ganhar confianca em movimentos novos, avanço com técnica de equilibrio em um pé, rota com final do burden e rota com começo em dinamico (laranja)" },
     { date: "2026-08-01", gym: "República dos Macacos - SP", topSends: ["V3", "V2", "V2", "V2", "V2", "V2", "V2"],
