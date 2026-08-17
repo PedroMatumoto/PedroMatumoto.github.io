@@ -167,6 +167,8 @@ export const boulderData = {
     },
   ] as BoulderProject[],
   recentSessions: [
+    { date: "2026-08-15", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V1", "V1", "V1", "V1", "V1", "V1"],
+ notes: "Sessão leve pra recuperar, focando em movimentos suaves e alongamento." },
     { date: "2026-08-13", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V2", "V2", "V1", "V1"],
  notes: "Tentativa de rota mais longa V2, com bastante mobilidade e nova rota com girada de ombro V2 feita" },
     { date: "2026-08-07", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V2", "V2"],
