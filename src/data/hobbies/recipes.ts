@@ -37,6 +37,7 @@ export const receitasData: Recipe[] = [
     tags: ["japonês", "prato principal", "curry"],
     image: "https://i.imgur.com/JseUfub.jpg",
     ingredients: [
+      "2 cebolas médias",
       "3 batatas médias",
       "1 cenoura",
       "1 caixa de karê",
@@ -56,6 +57,7 @@ export const receitasData: Recipe[] = [
       "Assim que dourar, adicionar as batatas, cenoura e a mistura de cebola e cogumelo",
       "Completar com água",
       "Deixar cozinhar as batatas até ficarem cozidas (tem que dar pra cortar com o garfo)",
+      "Coloque o karê e misture até dissolver",
     ],
   },
   {
