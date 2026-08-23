@@ -129,6 +129,27 @@ export const receitasData: Recipe[] = [
     ],
   },
   {
+    slug: "banoffe-de-frigideira",
+    name: "Banoffe de frigideira",
+    timeMin: 40,
+    tags: ["doce", "entrada", "vegano"],
+    image: "https://i.imgur.com/2cQL99L.jpeg",
+    ingredients: [
+      "1 banana",
+      "1 e meia colher de sopa de doce de leite",
+      "2 colheres de sopa de tapioca",
+      "1 ovo",
+      "2 colheres de iogurte grego",
+      "2 colheres de sopa de leite",
+    ],
+    steps: [
+      "Misture o ovo, a tapioca e o leite",
+      "Coloque a mistura na frigideira untada e deixe dourar",
+      "Deixe esfriar e coloque o doce de leite, a banana e o iogurte grego",
+      "Finalize com canela em pó",
+    ],
+  },
+  {
     slug: "macarrao-queijo",
     name: "Macarrão ao queijo",
     timeMin: 40,
