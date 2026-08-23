@@ -1559,4 +1559,13 @@ export const restaurantesData: Restaurant[] = [
         rating: 0,
         highlight: ""
     },
+    {
+        slug: "chiisai",
+        name: "Chiisai",
+        location: "Jardins, São Paulo, SP",
+        cuisine: ["Izakaya","Japonesa"],
+        status: "want",
+        rating: 0,
+        highlight: ""
+    },
 ];
