@@ -3,8 +3,8 @@
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { getTechIcon } from "@/utils/icons";
-import { SiAmazonwebservices, SiCisco, SiGooglecloud } from "react-icons/si";
-import { FaAward, FaMicrosoft } from "react-icons/fa";
+import { SiCisco, SiGooglecloud } from "react-icons/si";
+import { FaAward, FaAws, FaMicrosoft } from "react-icons/fa";
 import AnimatedText from "./AnimatedText";
 
 const container = {
@@ -25,7 +25,7 @@ const item = {
 const getIssuerIcon = (issuer: string) => {
   switch (issuer.toLowerCase()) {
     case "aws":
-      return <SiAmazonwebservices className="text-[#FF9900] text-2xl" />;
+      return <FaAws className="text-[#FF9900] text-2xl" />;
     case "cisco":
       return <SiCisco className="text-[#1BA0D7] text-2xl" />;
     case "google cloud":

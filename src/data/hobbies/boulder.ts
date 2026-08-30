@@ -1,12 +1,15 @@
 
 export type BoulderGrade = "V0" | "V1" | "V2" | "V3" | "V4" | "V5" | "V6" | "V7" | "V8+"
-  | "Branco" | "Rosa" | "Azul" | "Verde" | "Vermelho" | "Preto";
+  | "Branco" | "Amarelo" | "Rosa" | "Azul" | "Verde" | "Laranja" | "Vermelho" | "Preto";
 
 /** Gyms that use a color-based grading system instead of V-grades. */
-export const colorGradeGyms = ["FABRICA Escalada Chacara - SP", "FABRICA Escalada Vila - SP"];
+export const colorGradeGyms = ["FABRICA Escalada Chacara - SP", "FABRICA Escalada Vila - SP", "Treelab - SP"];
 
-/** Color grades ordered from easiest to hardest. */
+/** FÁBRICA color grades ordered from easiest to hardest. */
 export const colorGradeOrder: BoulderGrade[] = ["Branco", "Rosa", "Azul", "Verde", "Vermelho", "Preto"];
+
+/** Treelab color grades ordered from easiest to hardest. */
+export const treelabColorGradeOrder: BoulderGrade[] = ["Branco", "Amarelo", "Verde", "Azul", "Laranja", "Vermelho", "Preto"];
 
 export interface BoulderSession {
   date: string; // ISO date
@@ -28,7 +31,7 @@ export interface BoulderProject {
 }
 
 export const boulderData = {
-  gyms: ["República dos Macacos - SP", "FABRICA Escalada Chacara - SP", "FABRICA Escalada Vila - SP"],
+  gyms: ["República dos Macacos - SP", "FABRICA Escalada Chacara - SP", "FABRICA Escalada Vila - SP", "Treelab - SP"],
   projects: [
     {
       name: "Slab vermelho",
@@ -167,6 +170,12 @@ export const boulderData = {
     },
   ] as BoulderProject[],
   recentSessions: [
+    { date: "2026-08-30", gym: "Treelab - SP", topSends: ["Azul", "Azul", "Azul", "Azul", "Verde", "Verde", "Verde", "Verde"],
+ notes: "Primeira vez no ginásio. Rotas com bastante uso de módulo e flexibilidade" },
+    { date: "2026-08-27", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V1"],
+ notes: "Laranja com agarra curta mandada com bom controle de pé. Avanços na V3 roxa com equilibrio mas queda por deslize na sapatilha. Sessão com low volume focando em tentar resolver V3" },
+    { date: "2026-08-22", gym: "República dos Macacos - SP", topSends: ["V3", "V2", "V2", "V2", "V2", "V1",],
+ notes: "V3 com movimento de ombro, avanços na V2 laranja com agarra curta quase no final, V1 gruta feita" },
     { date: "2026-08-22", gym: "República dos Macacos - SP", topSends: ["V3", "V2", "V2", "V2", "V2", "V1",],
  notes: "V3 com movimento de ombro, avanços na V2 laranja com agarra curta quase no final, V1 gruta feita" },
     { date: "2026-08-20", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V1", "V1",],

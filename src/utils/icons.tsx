@@ -5,7 +5,6 @@ import {
   SiOpencv,
   SiDjango,
   SiDocker,
-  SiAmazonwebservices,
   SiGooglecloud,
   SiTerraform,
   SiTypescript,
@@ -18,11 +17,10 @@ import {
   SiPostgresql,
   SiLinux,
   SiHtml5,
-  SiCss3,
+  SiCss,
   SiFigma,
   SiWordpress,
   SiR,
-  SiOpenai,
   SiDotnet,
   SiPytorch,
   SiPandas,
@@ -33,7 +31,7 @@ import {
   SiGithub,
   SiGithubcopilot,
 } from "react-icons/si";
-import { FaRobot, FaCode, FaChalkboardTeacher, FaDatabase, FaSearch } from "react-icons/fa";
+import { FaAws, FaRobot, FaCode, FaChalkboardTeacher, FaDatabase, FaSearch } from "react-icons/fa";
 import { VscAzure } from "react-icons/vsc";
 import { DiMsqlServer } from "react-icons/di";
 import { TbBrandCSharp } from "react-icons/tb";
@@ -90,7 +88,7 @@ export const getTechIcon = (tech: string) => {
     case "azureopenai":
       return <VscAzure className="text-[#0078D4]" />;
     case "aws":
-      return <SiAmazonwebservices className="text-[#FF9900]" />;
+      return <FaAws className="text-[#FF9900]" />;
     case "googlecloud":
       return <SiGooglecloud className="text-[#4285F4]" />;
     case "terraform":
@@ -120,7 +118,7 @@ export const getTechIcon = (tech: string) => {
     case "html/css":
       return <SiHtml5 className="text-[#E34F26]" />;
     case "css":
-      return <SiCss3 className="text-[#1572B6]" />;
+      return <SiCss className="text-[#1572B6]" />;
     case "figma":
       return <SiFigma className="text-[#F24E1E]" />;
     case "wordpress":
@@ -129,7 +127,7 @@ export const getTechIcon = (tech: string) => {
       return <SiR className="text-[#276DC3]" />;
     case "openaiwhisper":
     case "openai":
-      return <SiOpenai className="text-[#412991]" />;
+      return <FaRobot className="text-[#412991]" />;
     case "github":
       return <SiGithub className="text-[#181717]" />;
     case "githubcopilot":

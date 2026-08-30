@@ -1,7 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { boulderData, colorGradeOrder, type BoulderGrade, type BoulderProject } from "@/data/hobbies";
+import {
+  boulderData,
+  colorGradeOrder,
+  treelabColorGradeOrder,
+  colorGradeGyms,
+  type BoulderGrade,
+  type BoulderProject,
+} from "@/data/hobbies";
 
 export const metadata: Metadata = {
   title: "Boulder | Pedro Matumoto",
@@ -21,6 +28,7 @@ const gradeColors: Record<string, string> = {
   "V7": "bg-purple-100 text-purple-700",
   "V8+": "bg-purple-200 text-purple-800",
   "Branco": "bg-white text-stone-600 border border-stone-300",
+  "Amarelo": "bg-yellow-100 text-yellow-700",
   "Rosa": "bg-pink-100 text-pink-700",
   "Azul": "bg-blue-100 text-blue-700",
   "Verde": "bg-green-100 text-green-700",
@@ -32,8 +40,8 @@ const chartBarBg: Record<string, string> = {
   "V0": "#86efac", "V1": "#4ade80", "V2": "#fde047",
   "V3": "#fbbf24", "V4": "#fb923c", "V5": "#ef4444",
   "V6": "#dc2626", "V7": "#a855f7", "V8+": "#7c3aed",
-  "Branco": "#e7e5e4", "Rosa": "#fbcfe8", "Azul": "#bfdbfe",
-  "Verde": "#bbf7d0", "Vermelho": "#fecaca", "Preto": "#292524",
+  "Branco": "#e7e5e4", "Amarelo": "#fde047", "Rosa": "#fbcfe8", "Azul": "#bfdbfe",
+  "Verde": "#bbf7d0", "Laranja": "#fb923c", "Vermelho": "#fecaca", "Preto": "#292524",
 };
 
 const statusConfig: Record<
@@ -66,17 +74,33 @@ function getTopGrade(grades: BoulderGrade[], order: BoulderGrade[]): BoulderGrad
   return filtered.reduce((best, g) => order.indexOf(g) > order.indexOf(best) ? g : best);
 }
 
+function getGradeOrder(gym: string): BoulderGrade[] {
+  if (gym === "Treelab - SP") return treelabColorGradeOrder;
+  if (colorGradeGyms.includes(gym)) return colorGradeOrder;
+  return vGradeOrder;
+}
+
+function getMaxGrade(sessions: typeof boulderData.recentSessions, order: BoulderGrade[], gyms?: string[]) {
+  const grades = sessions
+    .filter((s) => !gyms || gyms.includes(s.gym))
+    .flatMap((s) => s.topSends)
+    .filter((g) => order.includes(g));
+  return grades.length > 0
+    ? grades.reduce((a, b) => order.indexOf(a) >= order.indexOf(b) ? a : b)
+    : null;
+}
+
 function computeStats(data: typeof boulderData) {
+  const vSessions = data.recentSessions.filter((s) => !colorGradeGyms.includes(s.gym));
+  const fabricaGyms = colorGradeGyms.filter((gym) => gym.startsWith("FABRICA"));
+  const treelabGyms = ["Treelab - SP"];
   const allGrades = data.recentSessions.flatMap((s) => s.topSends);
-  const vGrades = allGrades.filter((g) => vGradeOrder.includes(g));
-  const colorGrades = allGrades.filter((g) => colorGradeOrder.includes(g));
-  const maxV = vGrades.length > 0
-    ? vGrades.reduce((a, b) => vGradeOrder.indexOf(a) >= vGradeOrder.indexOf(b) ? a : b)
-    : null;
-  const maxColor = colorGrades.length > 0
-    ? colorGrades.reduce((a, b) => colorGradeOrder.indexOf(a) >= colorGradeOrder.indexOf(b) ? a : b)
-    : null;
-  return { maxV, maxColor, totalSends: allGrades.length };
+  return {
+    maxV: getMaxGrade(vSessions, vGradeOrder),
+    maxFabrica: getMaxGrade(data.recentSessions, colorGradeOrder, fabricaGyms),
+    maxTreelab: getMaxGrade(data.recentSessions, treelabColorGradeOrder, treelabGyms),
+    totalSends: allGrades.length,
+  };
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
@@ -167,15 +191,16 @@ function BarChart({
 
 export default function BoulderPage() {
   const { projects, recentSessions } = boulderData;
-  const { maxV, maxColor, totalSends } = computeStats(boulderData);
+  const { maxV, maxFabrica, maxTreelab, totalSends } = computeStats(boulderData);
   const totalSessions = recentSessions.length;
 
   const projecting = projects.filter((p) => p.status === "projecting");
   const sent = projects.filter((p) => p.status === "sent");
   const archived = projects.filter((p) => p.status === "archived");
 
-  const vSessions = recentSessions.filter((s) => s.topSends.some((g) => vGradeOrder.includes(g)));
-  const colorSessions = recentSessions.filter((s) => s.topSends.some((g) => colorGradeOrder.includes(g)));
+  const vSessions = recentSessions.filter((s) => !colorGradeGyms.includes(s.gym) && s.topSends.some((g) => vGradeOrder.includes(g)));
+  const fabricaSessions = recentSessions.filter((s) => colorGradeGyms.includes(s.gym) && s.gym.startsWith("FABRICA") && s.topSends.some((g) => colorGradeOrder.includes(g)));
+  const treelabSessions = recentSessions.filter((s) => s.gym === "Treelab - SP" && s.topSends.some((g) => treelabColorGradeOrder.includes(g)));
 
   return (
     <main className="min-h-screen bg-stone-50 pt-20 pb-24 px-6">
@@ -199,13 +224,22 @@ export default function BoulderPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-          <div className="bg-white rounded-2xl border border-stone-200 p-5">
-            <p className="text-3xl font-bold text-orange-600">{maxV ?? "—"}</p>
-            <p className="text-xs text-stone-400 mt-1 tracking-wider uppercase">V-grade máx.</p>
-          </div>
-          <div className="bg-white rounded-2xl border border-stone-200 p-5">
-            <p className="text-3xl font-bold text-blue-600">{maxColor ?? "—"}</p>
-            <p className="text-xs text-stone-400 mt-1 tracking-wider uppercase">Cor máx.</p>
+          <div className="bg-white rounded-2xl border border-stone-200 p-5 col-span-2 md:col-span-2">
+            <p className="text-xs text-stone-400 uppercase tracking-wider mb-2">Melhores marcas</p>
+            <div className="grid grid-cols-3 gap-3">
+              <div>
+                <p className={`text-xl font-bold ${maxV ? "text-orange-600" : "text-stone-300"}`}>{maxV ?? "—"}</p>
+                <p className="text-[10px] text-stone-400 mt-0.5">V-grade</p>
+              </div>
+              <div>
+                <p className={`text-xl font-bold ${maxFabrica ? "text-blue-600" : "text-stone-300"}`}>{maxFabrica ?? "—"}</p>
+                <p className="text-[10px] text-stone-400 mt-0.5">FÁBRICA · cores</p>
+              </div>
+              <div>
+                <p className={`text-xl font-bold ${maxTreelab ? "text-green-600" : "text-stone-300"}`}>{maxTreelab ?? "—"}</p>
+                <p className="text-[10px] text-stone-400 mt-0.5">Treelab · cores</p>
+              </div>
+            </div>
           </div>
           <div className="bg-white rounded-2xl border border-stone-200 p-5">
             <p className="text-3xl font-bold text-stone-900">{totalSessions}</p>
@@ -227,8 +261,11 @@ export default function BoulderPage() {
             {vSessions.length > 0 && (
               <BarChart sessions={vSessions} order={vGradeOrder} title="V-grade por sessão" />
             )}
-            {colorSessions.length > 0 && (
-              <BarChart sessions={colorSessions} order={colorGradeOrder} title="Cor-grade por sessão" />
+            {fabricaSessions.length > 0 && (
+              <BarChart sessions={fabricaSessions} order={colorGradeOrder} title="FÁBRICA · cor por sessão" />
+            )}
+            {treelabSessions.length > 0 && (
+              <BarChart sessions={treelabSessions} order={treelabColorGradeOrder} title="Treelab · cor por sessão" />
             )}
           </div>
         </section>
@@ -281,8 +318,10 @@ export default function BoulderPage() {
           </h2>
           <div className="flex flex-col gap-3">
             {recentSessions.map((s) => {
-              const isColor = colorGradeOrder.some((g) => s.topSends.includes(g));
-              const order = isColor ? colorGradeOrder : vGradeOrder;
+              // Keep legacy/misrecorded V-grade sessions readable until their colors are entered.
+              const order = s.topSends.some((g) => vGradeOrder.includes(g))
+                ? vGradeOrder
+                : getGradeOrder(s.gym);
               const groups = groupGrades(s.topSends, order);
               return (
                 <div key={s.date} className="bg-white rounded-xl border border-stone-200 p-5">
