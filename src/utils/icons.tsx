@@ -17,7 +17,6 @@ import {
   SiPostgresql,
   SiLinux,
   SiHtml5,
-  SiCss,
   SiFigma,
   SiWordpress,
   SiR,
@@ -118,7 +117,7 @@ export const getTechIcon = (tech: string) => {
     case "html/css":
       return <SiHtml5 className="text-[#E34F26]" />;
     case "css":
-      return <SiCss className="text-[#1572B6]" />;
+      return <FaCode className="text-[#1572B6]" />;
     case "figma":
       return <SiFigma className="text-[#F24E1E]" />;
     case "wordpress":
