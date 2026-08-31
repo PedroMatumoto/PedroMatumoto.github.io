@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Play } from "lucide-react";
 import type { Metadata } from "next";
 import {
   boulderData,
@@ -80,6 +81,12 @@ function getGradeOrder(gym: string): BoulderGrade[] {
   return vGradeOrder;
 }
 
+/** Parse ISO date-only values in local time, avoiding timezone shifts. */
+function parseLocalDate(date: string): Date {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
 function getMaxGrade(sessions: typeof boulderData.recentSessions, order: BoulderGrade[], gyms?: string[]) {
   const grades = sessions
     .filter((s) => !gyms || gyms.includes(s.gym))
@@ -88,6 +95,27 @@ function getMaxGrade(sessions: typeof boulderData.recentSessions, order: Boulder
   return grades.length > 0
     ? grades.reduce((a, b) => order.indexOf(a) >= order.indexOf(b) ? a : b)
     : null;
+}
+
+/** Check supported YouTube URLs before displaying the watch link. */
+function isYouTubeUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    const hostname = parsed.hostname.toLowerCase();
+    if (hostname !== "youtu.be" && hostname !== "youtube.com" && hostname !== "www.youtube.com") {
+      return false;
+    }
+
+    const videoId = hostname === "youtu.be"
+      ? parsed.pathname.slice(1)
+      : parsed.pathname.startsWith("/shorts/")
+        ? parsed.pathname.split("/")[2]
+        : parsed.searchParams.get("v");
+
+    return Boolean(videoId && /^[\w-]{11}$/.test(videoId));
+  } catch {
+    return false;
+  }
 }
 
 function computeStats(data: typeof boulderData) {
@@ -126,7 +154,7 @@ function ProjectCard({ p }: { p: BoulderProject }) {
             tentativa{p.attempts !== 1 ? "s" : ""}
             {p.sentDate && (
               <span className="ml-2 text-green-600">
-                · {new Date(p.sentDate).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
+                · {parseLocalDate(p.sentDate).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
               </span>
             )}
           </p>
@@ -165,7 +193,7 @@ function BarChart({
           return (
             <div key={i} className="flex-1 relative group">
               <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 bg-stone-900 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10">
-                {top} · {new Date(s.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })}
+                {top} · {parseLocalDate(s.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })}
               </div>
               <div
                 className="w-full rounded-t-sm"
@@ -177,10 +205,10 @@ function BarChart({
       </div>
       <div className="flex justify-between mt-2">
         <span className="text-[10px] text-stone-400">
-          {new Date(sorted[0].date).toLocaleDateString("pt-BR", { month: "short", year: "2-digit" })}
+          {parseLocalDate(sorted[0].date).toLocaleDateString("pt-BR", { month: "short", year: "2-digit" })}
         </span>
         <span className="text-[10px] text-stone-400">
-          {new Date(sorted[sorted.length - 1].date).toLocaleDateString("pt-BR", { month: "short", year: "2-digit" })}
+          {parseLocalDate(sorted[sorted.length - 1].date).toLocaleDateString("pt-BR", { month: "short", year: "2-digit" })}
         </span>
       </div>
     </div>
@@ -328,7 +356,7 @@ export default function BoulderPage() {
                   <div className="flex items-start justify-between gap-2 mb-3 flex-wrap">
                     <div>
                       <p className="font-medium text-stone-900 text-sm">
-                        {new Date(s.date).toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short", year: "numeric" })}
+                        {parseLocalDate(s.date).toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short", year: "numeric" })}
                       </p>
                       <p className="text-xs text-stone-400">{s.gym}</p>
                     </div>
@@ -344,6 +372,33 @@ export default function BoulderPage() {
                     ))}
                   </div>
                   {s.notes && <p className="text-xs text-stone-500 italic mt-1">{s.notes}</p>}
+                  {s.videos && s.videos.length > 0 && (
+                    <div className="mt-4 pt-4 border-t border-stone-100">
+                      <p className="text-[10px] text-stone-400 uppercase tracking-wider mb-2">Vídeos</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {s.videos.map((video) => {
+                          if (!isYouTubeUrl(video.url)) return null;
+                          return (
+                            <a
+                              key={video.url}
+                              href={video.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center gap-3 rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-stone-600 transition-colors hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700"
+                            >
+                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-600 text-white">
+                                <Play size={14} fill="currentColor" aria-hidden="true" />
+                              </span>
+                              <span className="min-w-0">
+                                <span className="block text-xs font-medium">{video.title ?? "Assistir vídeo"}</span>
+                                <span className="block text-[10px] text-stone-400">Abrir no YouTube ↗</span>
+                              </span>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}

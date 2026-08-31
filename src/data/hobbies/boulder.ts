@@ -16,6 +16,7 @@ export interface BoulderSession {
   gym: string;
   topSends: BoulderGrade[];
   notes?: string;
+  videos?: { url: string; title?: string }[];
 }
 
 export interface BoulderProject {
@@ -171,13 +172,21 @@ export const boulderData = {
   ] as BoulderProject[],
   recentSessions: [
     { date: "2026-08-30", gym: "Treelab - SP", topSends: ["Azul", "Azul", "Azul", "Azul", "Verde", "Verde", "Verde", "Verde"],
- notes: "Primeira vez no ginásio. Rotas com bastante uso de módulo e flexibilidade" },
+ notes: "Primeira vez no ginásio. Rotas com bastante uso de módulo e flexibilidade", videos: [
+       {
+         url: "https://youtube.com/shorts/7XJhd8XLHCI?is=cVhehLZ2fSWyc9uP",
+         title: "Azul Equilibrio",
+       },
+     ], },
     { date: "2026-08-27", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V1"],
  notes: "Laranja com agarra curta mandada com bom controle de pé. Avanços na V3 roxa com equilibrio mas queda por deslize na sapatilha. Sessão com low volume focando em tentar resolver V3" },
     { date: "2026-08-22", gym: "República dos Macacos - SP", topSends: ["V3", "V2", "V2", "V2", "V2", "V1",],
- notes: "V3 com movimento de ombro, avanços na V2 laranja com agarra curta quase no final, V1 gruta feita" },
-    { date: "2026-08-22", gym: "República dos Macacos - SP", topSends: ["V3", "V2", "V2", "V2", "V2", "V1",],
- notes: "V3 com movimento de ombro, avanços na V2 laranja com agarra curta quase no final, V1 gruta feita" },
+ notes: "V3 com movimento de ombro, avanços na V2 laranja com agarra curta quase no final, V1 gruta feita", videos: [
+       {
+         url: "https://youtube.com/shorts/UwUryyUsmHg?is=UmzoLPbgHkCy_6SX",
+         title: "V3 movimento de ombro",
+       },
+     ],},
     { date: "2026-08-20", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V1", "V1",],
  notes: "Rotas em paredes novas, tentativa de V3 com movimento de ombro, avanços na V2 laranja com agarra curta, V2 Azul com reglet feita" },
     { date: "2026-08-15", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V1", "V1", "V1", "V1", "V1", "V1"],
@@ -185,13 +194,28 @@ export const boulderData = {
     { date: "2026-08-13", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V2", "V2", "V1", "V1"],
  notes: "Tentativa de rota mais longa V2, com bastante mobilidade e nova rota com girada de ombro V2 feita" },
     { date: "2026-08-07", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V2", "V2"],
- notes: "Sessão focada em fazer rotas não feitas pra ganhar confianca em movimentos novos, avanço com técnica de equilibrio em um pé, rota com final do burden e rota com começo em dinamico (laranja)" },
+ notes: "Sessão focada em fazer rotas não feitas pra ganhar confianca em movimentos novos, avanço com técnica de equilibrio em um pé, rota com final do burden e rota com começo em dinamico (laranja)" ,videos: [
+       {
+         url: "https://youtube.com/shorts/ZGccc_kfDjI?feature=share",
+         title: "V2 começo dinamico",
+       },
+     ],},
     { date: "2026-08-01", gym: "República dos Macacos - SP", topSends: ["V3", "V2", "V2", "V2", "V2", "V2", "V2"],
     notes: "Sessão um pouco lenta, recuperando e focando em treinos dinâmicos" },
     { date: "2026-07-25", gym: "República dos Macacos - SP", topSends: ["V3", "V2", "V2", "V2", "V2", "V2", "V2", "V1", "V0"],
- notes: "Primeira V3" },
+ notes: "Primeira V3", videos: [
+       {
+         url: "https://youtube.com/shorts/XEP-b0Dz454?feature=share",
+         title: "Primeira V3",
+       },
+     ],},
     { date: "2026-07-23", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V1", "V1", "V1", "V1", "V1", "V1", "V0"],
- notes: "Sessão focada em firmar movimento com os pés em rotas V2, mais confiança" },
+ notes: "Sessão focada em firmar movimento com os pés em rotas V2, mais confiança", videos: [
+       {
+         url: "https://youtube.com/shorts/FVI3AbyQ_3Q?feature=share",
+         title: "V2 amarela abaulada",
+       },
+     ], },
     { date: "2026-07-18", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V2", "V2", "V1", "V1", "V1", "V0"],
  notes: "Sessão focada em ganhar mais confiança tentando movimentos novos, tentando rotas V3" },
     { date: "2026-07-16", gym: "República dos Macacos - SP", topSends: ["V2", "V2", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V1", "V0"],
