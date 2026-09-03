@@ -171,6 +171,8 @@ export const boulderData = {
     },
   ] as BoulderProject[],
   recentSessions: [
+    { date: "2026-09-03", gym: "FABRICA Escalada Vila - SP", topSends: ["Azul", "Azul", "Azul", "Azul", "Azul", "Azul", "Rosa", "Rosa", "Rosa"],
+ notes: "Avanços na amarela de pulo (precisa melhorar os pockets), Vermelha reglet feita, Amarela com pinch feita, ainda sem avanços na roxa dinâmica, Azul turquesa com começo de pinch no final, faltando trabalhar melhor avanço de quadril" },
     { date: "2026-08-30", gym: "Treelab - SP", topSends: ["Azul", "Azul", "Azul", "Azul", "Verde", "Verde", "Verde", "Verde"],
  notes: "Primeira vez no ginásio. Rotas com bastante uso de módulo e flexibilidade", videos: [
        {
