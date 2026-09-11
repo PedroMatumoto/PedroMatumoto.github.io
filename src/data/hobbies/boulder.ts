@@ -171,6 +171,8 @@ export const boulderData = {
     },
   ] as BoulderProject[],
   recentSessions: [
+    { date: "2026-09-10", gym: "República dos Macacos - SP", topSends: ["V3", "V3", "V3", "V2", "V2", "V2",],
+ notes: "V3 roxo feito, V3 transparente com vermelho feito, V3 preto com agarra nuvem feito. V3 preto com balanço com avanços" },
     { date: "2026-09-03", gym: "FABRICA Escalada Vila - SP", topSends: ["Azul", "Azul", "Azul", "Azul", "Azul", "Azul", "Rosa", "Rosa", "Rosa"],
  notes: "Avanços na amarela de pulo (precisa melhorar os pockets), Vermelha reglet feita, Amarela com pinch feita, ainda sem avanços na roxa dinâmica, Azul turquesa com começo de pinch no final, faltando trabalhar melhor avanço de quadril" },
     { date: "2026-08-30", gym: "Treelab - SP", topSends: ["Azul", "Azul", "Azul", "Azul", "Verde", "Verde", "Verde", "Verde"],
