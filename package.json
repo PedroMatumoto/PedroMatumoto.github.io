@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d out --dotfiles"
+    "deploy": "gh-pages -d out --dotfiles",
+    "postinstall": "node scripts/patch-hairline-riffle.js"
   },
   "dependencies": {
+    "@lucasmarkes/hairline": "^0.5.1",
     "@types/mapbox-gl": "^3.4.1",
     "@types/three": "^0.181.0",
     "framer-motion": "^12.23.24",

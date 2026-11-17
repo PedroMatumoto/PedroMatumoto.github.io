@@ -1,5 +1,5 @@
 export { boulderData, colorGradeGyms, colorGradeOrder, treelabColorGradeOrder } from "./hobbies/boulder";
-export type { BoulderGrade, BoulderProject, BoulderSession } from "./hobbies/boulder";
+export type { BoulderGrade, BoulderProject, BoulderSend, BoulderSession } from "./hobbies/boulder";
 
 export { jdmData } from "./hobbies/jdm";
 export type { JdmCar, JdmEvent, JdmStatus } from "./hobbies/jdm";

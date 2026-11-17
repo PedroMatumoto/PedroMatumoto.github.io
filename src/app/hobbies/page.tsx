@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { trilhasData, receitasData, viagensData, restaurantesData, personalFavoritesData } from "@/data/hobbies";
+import { boulderData, trilhasData, receitasData, viagensData, restaurantesData, personalFavoritesData } from "@/data/hobbies";
 import HobbiesHub from "./HobbiesHub";
 
 export const metadata: Metadata = {
@@ -21,12 +21,12 @@ const hobbies = [
     index: "01",
     label: "Boulder",
     sublabel: "Indoor Climbing",
-    description: "Projetos de bouldering, sessões recentes e progressão de grade.",
+    description: "Rotas mandadas e evolução de graduação no bouldering.",
     bg: "bg-amber-50",
     hoverBg: "hover:bg-amber-100/50",
     kanjiColor: "text-amber-700",
     accentBar: "bg-amber-700",
-    stat: "V2 max",
+    stat: `${boulderData.sentRoutes.length + boulderData.projects.filter((project) => project.status === "sent").length} rotas mandadas`,
   },
   {
     slug: "restaurantes",

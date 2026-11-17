@@ -86,3 +86,156 @@ body {
   border-radius: 50%;
   background-color: var(--color-vermilion);
 }
+
+.project-riffle__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+  align-items: center;
+  gap: 2rem;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.project-riffle__drawing {
+  width: 100%;
+  --hairline-plate: #f4eed8;
+  --hairline-hi: #d54230;
+  --hairline-edge: #7a6a52;
+  --hairline-mid: #b5a48a;
+  --hairline-lo: #c4b89a;
+  --hairline-stroke: 1;
+}
+
+.project-riffle__preview {
+  display: flex;
+  min-height: 30rem;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+  border: 1px solid rgb(196 184 154 / 60%);
+  background: var(--color-paper-alt);
+}
+
+.project-riffle__hint {
+  flex: 0 0 2rem;
+  min-height: 2rem;
+  margin: 0 0 1.5rem;
+  overflow: hidden;
+  color: var(--color-ink-faint);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+.project-riffle__eyebrow {
+  flex-shrink: 0;
+  margin: 0 0 0.75rem;
+  color: var(--color-vermilion);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.project-riffle__title {
+  display: -webkit-box;
+  flex: 0 0 2.4em;
+  height: 2.4em;
+  margin: 0 0 1rem;
+  overflow: hidden;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.project-riffle__description {
+  display: -webkit-box;
+  flex: 0 0 7em;
+  height: 7em;
+  min-height: 7em;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  line-height: 1.75;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.project-riffle__technologies {
+  display: flex;
+  min-height: 3.5rem;
+  flex: 0 0 3.5rem;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  overflow: hidden;
+}
+
+.project-riffle__technology {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid rgb(196 184 154 / 60%);
+  background: rgb(228 219 196 / 50%);
+  color: var(--color-ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+}
+
+.project-riffle__details {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: max-content;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  transition: color 180ms ease-out;
+}
+
+.project-riffle__details:hover,
+.project-riffle__details:focus-visible {
+  color: var(--color-vermilion);
+}
+
+.project-riffle__details:focus-visible {
+  outline: 1px solid var(--color-vermilion);
+  outline-offset: 4px;
+}
+
+.project-riffle__empty-preview > p:last-child {
+  margin: 0;
+  color: var(--color-ink-muted);
+  line-height: 1.75;
+}
+
+@media (max-width: 767px) {
+  .project-riffle__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .project-riffle__drawing {
+    width: min(100%, 38rem);
+    margin-inline: auto;
+  }
+
+  .project-riffle__preview {
+    min-height: 28rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-riffle__details {
+    transition: none;
+  }
+}

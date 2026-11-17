@@ -24,21 +24,95 @@ export interface BoulderProject {
   grade: BoulderGrade;
   gym: string;
   status: "projecting" | "sent" | "abandoned"| "archived";
-  attempts: number;
+  attempts?: number;
   sentDate?: string;
   /** Photo URLs or local paths under /public, e.g. "/images/boulder/route/1.jpg" */
   photos?: string[];
   notes?: string;
 }
 
+export interface BoulderSend {
+  id: string;
+  name: string;
+  grade: BoulderGrade;
+  gym: string;
+  sector?: string;
+  /** ISO date (YYYY-MM-DD) or month precision (YYYY-MM); omitted when unknown. */
+  sentDate?: string;
+  imageUrl?: string;
+}
+
 export const boulderData = {
   gyms: ["República dos Macacos - SP", "FABRICA Escalada Chacara - SP", "FABRICA Escalada Vila - SP", "Treelab - SP"],
+  sentRoutes: [
+    { id: "25535a08-6dac-46d4-a48a-346feb8a0134", name: "Laranja (Direita)", grade: "V2", gym: "República dos Macacos - SP", sector: "Positivo", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/25535a08-6dac-46d4-a48a-346feb8a0134.jpg" },
+    { id: "5bbc38b7-3d6e-4a00-845a-9f608d0fb51c", name: "Verde (Meio)", grade: "V2", gym: "República dos Macacos - SP", sector: "Positivo", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/5bbc38b7-3d6e-4a00-845a-9f608d0fb51c.jpg" },
+    { id: "e3a825fa-ca20-4b5b-9254-2c925c5c1bd8", name: "Vermelho (Esquerda)", grade: "V0", gym: "República dos Macacos - SP", sector: "Positivo", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/e3a825fa-ca20-4b5b-9254-2c925c5c1bd8.jpg" },
+    { id: "b20ef989-59ec-45f0-9ed9-5bfb31ae72b4", name: "Lilás (Esquerda)", grade: "V1", gym: "República dos Macacos - SP", sector: "Positivo", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/b20ef989-59ec-45f0-9ed9-5bfb31ae72b4.jpg" },
+    { id: "1e69d782-43f5-4f27-849a-28ef11056851", name: "Vermelho (Dir)", grade: "V3", gym: "República dos Macacos - SP", sector: "Vertical", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/1e69d782-43f5-4f27-849a-28ef11056851.jpg" },
+    { id: "4888dc29-ef55-46ec-8ea4-e9cfae0acb87", name: "Verde (Meio)", grade: "V2", gym: "República dos Macacos - SP", sector: "Vertical", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/4888dc29-ef55-46ec-8ea4-e9cfae0acb87.jpg" },
+    { id: "2b8df473-830d-4a34-899d-0f126d7b1e4c", name: "Laranja (Dir)", grade: "V2", gym: "República dos Macacos - SP", sector: "Vertical", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/2b8df473-830d-4a34-899d-0f126d7b1e4c.jpg" },
+    { id: "82cfa7a7-3d73-4cc6-9061-ca0e632ca308", name: "Verde (Esq)", grade: "V1", gym: "República dos Macacos - SP", sector: "Vertical", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/82cfa7a7-3d73-4cc6-9061-ca0e632ca308.jpg" },
+    { id: "11c44e5e-2d71-4005-82ff-80d2fd3b3364", name: "Amarelo (Meio)", grade: "V2", gym: "República dos Macacos - SP", sector: "Falso Vertical", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/11c44e5e-2d71-4005-82ff-80d2fd3b3364.jpg" },
+    { id: "ed99a69c-7b6e-497a-83f7-5aba78f4e415", name: "Azul (Dir)", grade: "V0", gym: "República dos Macacos - SP", sector: "Falso Vertical", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/ed99a69c-7b6e-497a-83f7-5aba78f4e415.jpg" },
+    { id: "48212167-76a1-4cff-bcbc-b93fc6d75a65", name: "Verde (Direita)", grade: "V4", gym: "República dos Macacos - SP", sector: "Falso Vertical", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/48212167-76a1-4cff-bcbc-b93fc6d75a65.jpg" },
+    { id: "c4486759-6231-4537-ada8-365999f0fdf4", name: "Branco (Esq)", grade: "V3", gym: "República dos Macacos - SP", sector: "Gruta", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/c4486759-6231-4537-ada8-365999f0fdf4.jpg" },
+    { id: "ef247425-05bb-44ae-9b78-7046d3eedd93", name: "Branco (Meio/Dir)", grade: "V2", gym: "República dos Macacos - SP", sector: "Gruta", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/ef247425-05bb-44ae-9b78-7046d3eedd93.jpg" },
+    { id: "1e42e09c-b428-4e2e-b003-433455241f37", name: "Azul (Esq)", grade: "V3", gym: "República dos Macacos - SP", sector: "Gruta", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/1e42e09c-b428-4e2e-b003-433455241f37.jpg" },
+    { id: "2cf19c21-5ca3-406e-b521-9ac7905b515c", name: "Azul (Dir)", grade: "V0", gym: "República dos Macacos - SP", sector: "Gruta", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/2cf19c21-5ca3-406e-b521-9ac7905b515c.jpg" },
+    { id: "26624073-a177-4db6-a339-730df4bcebc6", name: "Verde (Meio)", grade: "V1", gym: "República dos Macacos - SP", sector: "Samambaia", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/26624073-a177-4db6-a339-730df4bcebc6.jpg" },
+    { id: "793edd85-abe1-44aa-bf15-9c2cb5475be4", name: "Laranja (Esq)", grade: "V1", gym: "República dos Macacos - SP", sector: "Tension", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/793edd85-abe1-44aa-bf15-9c2cb5475be4.jpg" },
+    { id: "3645d50e-16f8-42ef-b978-9db8e6e1198f", name: "Amarelo (Meio)", grade: "V3", gym: "República dos Macacos - SP", sector: "Tension", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/3645d50e-16f8-42ef-b978-9db8e6e1198f.jpg" },
+    { id: "1e2e003c-8394-4553-a154-4fa7901a8704", name: "Vermelho (Dir)", grade: "V3", gym: "República dos Macacos - SP", sector: "Tension", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/1e2e003c-8394-4553-a154-4fa7901a8704.jpg" },
+    { id: "a6771aae-66a8-4427-b612-a72e4c441c59", name: "Verde (Meio)", grade: "V3", gym: "República dos Macacos - SP", sector: "Bola", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/a6771aae-66a8-4427-b612-a72e4c441c59.jpg" },
+    { id: "354decec-952a-43b4-a7a3-916667540fc2", name: "Amarelo (Dir)", grade: "V3", gym: "República dos Macacos - SP", sector: "Bola", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/354decec-952a-43b4-a7a3-916667540fc2.jpg" },
+    { id: "7b3e2e54-60db-4c5e-9eca-7cb9369970ed", name: "Amarelo (Esq)", grade: "V1", gym: "República dos Macacos - SP", sector: "Bola", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/7b3e2e54-60db-4c5e-9eca-7cb9369970ed.jpg" },
+    { id: "708c4ccc-6b01-4bd5-8b33-da952dba1ae1", name: "Azul (Trás)", grade: "V1", gym: "República dos Macacos - SP", sector: "Proa", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/708c4ccc-6b01-4bd5-8b33-da952dba1ae1.jpg" },
+    { id: "b4ffcd84-ec04-4997-8808-5cccddbd4ea8", name: "Amarelo (Esquerda)", grade: "V0", gym: "República dos Macacos - SP", sector: "Proa", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/b4ffcd84-ec04-4997-8808-5cccddbd4ea8.jpg" },
+    { id: "700fc4d7-fdd4-4fb2-89fe-e05b52ff4cd7", name: "Branco (Esq)", grade: "V1", gym: "República dos Macacos - SP", sector: "Coluna", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/700fc4d7-fdd4-4fb2-89fe-e05b52ff4cd7.jpg" },
+    { id: "a668984c-c20e-4736-8a8d-55e59e4207b2", name: "Lilás (Meio)", grade: "V1", gym: "República dos Macacos - SP", sector: "Coluna", sentDate: "2026-11", imageUrl: "/images/bouldering/sends/a668984c-c20e-4736-8a8d-55e59e4207b2.jpg" },
+  ] as BoulderSend[],
   projects: [
+    {
+      name: "Branco (Direita)",
+      grade: "V3",
+      gym: "República dos Macacos - SP",
+      status: "projecting",
+      photos: ["/images/bouldering/projects/13d78066-668b-4179-818d-fb40048c2ee2.jpg"],
+    },
+    {
+      name: "Preto (Esquerda)",
+      grade: "V4",
+      gym: "República dos Macacos - SP",
+      status: "projecting",
+      photos: ["/images/bouldering/projects/8a7a3d90-146c-429b-b898-2f1e0b184413.jpg"],
+    },
+    {
+      name: "Preto (Direita)",
+      grade: "V2",
+      gym: "República dos Macacos - SP",
+      status: "projecting",
+      photos: ["/images/bouldering/projects/d85d306c-0c59-4ff4-af2f-d8ca4f78a67a.jpg"],
+    },
+    {
+      name: "Madeira (Direita)",
+      grade: "V3",
+      gym: "República dos Macacos - SP",
+      status: "projecting",
+      photos: ["/images/bouldering/projects/ecfef61d-f728-4ee1-9c04-0bbf72b97962.jpg"],
+    },
+    {
+      name: "Branco (Esquerda)",
+      grade: "V3",
+      gym: "República dos Macacos - SP",
+      status: "projecting",
+      photos: ["/images/bouldering/projects/8a7a3d90-146c-429b-b898-2f1e0b184413.jpg"],
+    },
     {
       name: "Slab vermelho",
       grade: "Azul",
       gym: "FABRICA Escalada Vila - SP",
-      status: "projecting",
+      status: "archived",
       attempts: 7,
       photos: ["/images/bouldering/azul-pinch-claro.jpg"],
       notes: "Faltando técnica pra puxar na direção certa, falta força pra segurar a penúltima agarra",
@@ -47,7 +121,7 @@ export const boulderData = {
       name: "Pinch Claro",
       grade: "Azul",
       gym: "FABRICA Escalada Vila - SP",
-      status: "projecting",
+      status: "archived",
       attempts: 2,
       photos: ["/images/bouldering/azul-pinch-claro.jpg"],
       notes: "Problemas para começar a rota",
@@ -56,7 +130,7 @@ export const boulderData = {
       name: "Pinch Dinamico",
       grade: "Azul",
       gym: "FABRICA Escalada Vila - SP",
-      status: "projecting",
+      status: "archived",
       attempts: 4,
       photos: ["/images/bouldering/azul-dinamico-roxo.jpg"],
       notes: "",

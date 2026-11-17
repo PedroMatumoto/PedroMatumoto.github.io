@@ -1,7 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Play } from "lucide-react";
 import type { Metadata } from "next";
+import BoulderImageModal from "@/components/BoulderImageModal";
 import {
   boulderData,
   colorGradeOrder,
@@ -9,238 +8,291 @@ import {
   colorGradeGyms,
   type BoulderGrade,
   type BoulderProject,
+  type BoulderSend,
 } from "@/data/hobbies";
 
 export const metadata: Metadata = {
   title: "Boulder | Pedro Matumoto",
-  description: "Projetos e sessões de bouldering indoor.",
+  description: "Rotas mandadas e evolução de graduação no bouldering.",
 };
-
-// ─── Style maps ───────────────────────────────────────────────────────────────
 
 const gradeColors: Record<string, string> = {
-  "V0": "bg-green-100 text-green-700",
-  "V1": "bg-green-200 text-green-800",
-  "V2": "bg-yellow-100 text-yellow-700",
-  "V3": "bg-amber-100 text-amber-700",
-  "V4": "bg-orange-100 text-orange-700",
-  "V5": "bg-red-100 text-red-700",
-  "V6": "bg-red-200 text-red-800",
-  "V7": "bg-purple-100 text-purple-700",
+  V0: "bg-green-100 text-green-700",
+  V1: "bg-green-200 text-green-800",
+  V2: "bg-yellow-100 text-yellow-700",
+  V3: "bg-amber-100 text-amber-700",
+  V4: "bg-orange-100 text-orange-700",
+  V5: "bg-red-100 text-red-700",
+  V6: "bg-red-200 text-red-800",
+  V7: "bg-purple-100 text-purple-700",
   "V8+": "bg-purple-200 text-purple-800",
-  "Branco": "bg-white text-stone-600 border border-stone-300",
-  "Amarelo": "bg-yellow-100 text-yellow-700",
-  "Rosa": "bg-pink-100 text-pink-700",
-  "Azul": "bg-blue-100 text-blue-700",
-  "Verde": "bg-green-100 text-green-700",
-  "Vermelho": "bg-red-100 text-red-700",
-  "Preto": "bg-stone-900 text-white",
-};
-
-const chartBarBg: Record<string, string> = {
-  "V0": "#86efac", "V1": "#4ade80", "V2": "#fde047",
-  "V3": "#fbbf24", "V4": "#fb923c", "V5": "#ef4444",
-  "V6": "#dc2626", "V7": "#a855f7", "V8+": "#7c3aed",
-  "Branco": "#e7e5e4", "Amarelo": "#fde047", "Rosa": "#fbcfe8", "Azul": "#bfdbfe",
-  "Verde": "#bbf7d0", "Laranja": "#fb923c", "Vermelho": "#fecaca", "Preto": "#292524",
-};
-
-const statusConfig: Record<
-  "projecting" | "sent" | "archived" | "abandoned",
-  { label: string; badge: string; accent: string }
-> = {
-  projecting: { label: "Projecting", badge: "bg-amber-100 text-amber-700", accent: "bg-amber-400" },
-  sent:       { label: "✓ Sent",     badge: "bg-green-100 text-green-700",  accent: "bg-green-400" },
-  archived:   { label: "Desmontado", badge: "bg-slate-100 text-slate-600",  accent: "bg-slate-300" },
-  abandoned:  { label: "Abandonado", badge: "bg-stone-100 text-stone-500",  accent: "bg-stone-300" },
+  Branco: "bg-white text-stone-600 border border-stone-300",
+  Amarelo: "bg-yellow-100 text-yellow-700",
+  Rosa: "bg-pink-100 text-pink-700",
+  Azul: "bg-blue-100 text-blue-700",
+  Verde: "bg-green-100 text-green-700",
+  Laranja: "bg-orange-100 text-orange-700",
+  Vermelho: "bg-red-100 text-red-700",
+  Preto: "bg-stone-900 text-white",
 };
 
 const vGradeOrder: BoulderGrade[] = ["V0", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8+"];
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
+type ProgressionEvent = { date: string; grade: BoulderGrade };
 
-/** Group grades and return sorted [grade, count] pairs (hardest first). */
-function groupGrades(grades: BoulderGrade[], order: BoulderGrade[]): [BoulderGrade, number][] {
-  const counts = new Map<BoulderGrade, number>();
-  for (const g of grades) {
-    if (order.includes(g)) counts.set(g, (counts.get(g) ?? 0) + 1);
-  }
-  return Array.from(counts.entries()).sort(([a], [b]) => order.indexOf(b) - order.indexOf(a));
-}
-
-/** Return the hardest grade from a list given an ordered scale. */
-function getTopGrade(grades: BoulderGrade[], order: BoulderGrade[]): BoulderGrade | null {
-  const filtered = grades.filter((g) => order.includes(g));
-  if (!filtered.length) return null;
-  return filtered.reduce((best, g) => order.indexOf(g) > order.indexOf(best) ? g : best);
-}
-
-function getGradeOrder(gym: string): BoulderGrade[] {
-  if (gym === "Treelab - SP") return treelabColorGradeOrder;
-  if (colorGradeGyms.includes(gym)) return colorGradeOrder;
-  return vGradeOrder;
-}
-
-/** Parse ISO date-only values in local time, avoiding timezone shifts. */
+/** Parse full dates and month-only dates in local time, avoiding timezone shifts. */
 function parseLocalDate(date: string): Date {
-  const [year, month, day] = date.split("-").map(Number);
-  return new Date(year, month - 1, day);
+  const [year, month, day = "1"] = date.split("-");
+  return new Date(Number(year), Number(month) - 1, Number(day));
 }
 
-function getMaxGrade(sessions: typeof boulderData.recentSessions, order: BoulderGrade[], gyms?: string[]) {
-  const grades = sessions
-    .filter((s) => !gyms || gyms.includes(s.gym))
-    .flatMap((s) => s.topSends)
-    .filter((g) => order.includes(g));
-  return grades.length > 0
-    ? grades.reduce((a, b) => order.indexOf(a) >= order.indexOf(b) ? a : b)
-    : null;
-}
-
-/** Check supported YouTube URLs before displaying the watch link. */
-function isYouTubeUrl(url: string): boolean {
-  try {
-    const parsed = new URL(url);
-    const hostname = parsed.hostname.toLowerCase();
-    if (hostname !== "youtu.be" && hostname !== "youtube.com" && hostname !== "www.youtube.com") {
-      return false;
-    }
-
-    const videoId = hostname === "youtu.be"
-      ? parsed.pathname.slice(1)
-      : parsed.pathname.startsWith("/shorts/")
-        ? parsed.pathname.split("/")[2]
-        : parsed.searchParams.get("v");
-
-    return Boolean(videoId && /^[\w-]{11}$/.test(videoId));
-  } catch {
-    return false;
-  }
-}
-
-function computeStats(data: typeof boulderData) {
-  const vSessions = data.recentSessions.filter((s) => !colorGradeGyms.includes(s.gym));
-  const fabricaGyms = colorGradeGyms.filter((gym) => gym.startsWith("FABRICA"));
-  const treelabGyms = ["Treelab - SP"];
-  const allGrades = data.recentSessions.flatMap((s) => s.topSends);
-  return {
-    maxV: getMaxGrade(vSessions, vGradeOrder),
-    maxFabrica: getMaxGrade(data.recentSessions, colorGradeOrder, fabricaGyms),
-    maxTreelab: getMaxGrade(data.recentSessions, treelabColorGradeOrder, treelabGyms),
-    totalSends: allGrades.length,
-  };
-}
-
-// ─── Sub-components ───────────────────────────────────────────────────────────
-
-function ProjectCard({ p }: { p: BoulderProject }) {
-  const cfg = statusConfig[p.status as keyof typeof statusConfig] ?? statusConfig.abandoned;
-  return (
-    <div className="bg-white rounded-xl border border-stone-200 flex overflow-hidden">
-      <div className={`w-1 shrink-0 ${cfg.accent}`} />
-      <div className="flex flex-1 gap-3 p-4">
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap mb-1">
-            <span className={`text-xs font-bold px-2 py-0.5 rounded-full shrink-0 ${gradeColors[p.grade] ?? "bg-stone-100 text-stone-600"}`}>
-              {p.grade}
-            </span>
-            <p className="font-medium text-stone-900 text-sm truncate">{p.name}</p>
-            <span className={`text-xs px-2 py-0.5 rounded-full shrink-0 ${cfg.badge}`}>{cfg.label}</span>
-          </div>
-          <p className="text-xs text-stone-400">{p.gym}</p>
-          {p.notes && <p className="text-xs text-stone-500 mt-1.5 italic line-clamp-2">{p.notes}</p>}
-          <p className="text-xs text-stone-400 mt-2">
-            <span className="font-semibold text-stone-700">{p.attempts}</span>{" "}
-            tentativa{p.attempts !== 1 ? "s" : ""}
-            {p.sentDate && (
-              <span className="ml-2 text-green-600">
-                · {parseLocalDate(p.sentDate).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
-              </span>
-            )}
-          </p>
-        </div>
-        {p.photos && p.photos.length > 0 && (
-          <a href={p.photos[0]} target="_blank" rel="noopener noreferrer" className="shrink-0 self-start">
-            <div className="relative w-16 h-24 rounded-lg overflow-hidden bg-stone-100">
-              <Image src={p.photos[0]} alt={p.name} fill className="object-cover" sizes="64px" />
-            </div>
-          </a>
-        )}
-      </div>
-    </div>
+function formatDate(date: string, includeDay = false): string {
+  const value = parseLocalDate(date);
+  return value.toLocaleDateString(
+    "pt-BR",
+    date.length === 7 || !includeDay
+      ? { month: "short", year: "numeric" }
+      : { day: "2-digit", month: "short", year: "numeric" },
   );
 }
 
-function BarChart({
-  sessions,
+function topGrade(grades: BoulderGrade[], order: BoulderGrade[]): BoulderGrade | null {
+  const valid = grades.filter((grade) => order.includes(grade));
+  if (valid.length === 0) return null;
+  return valid.reduce((best, grade) => order.indexOf(grade) > order.indexOf(best) ? grade : best);
+}
+
+function buildProgression(
+  order: BoulderGrade[],
+  matchesGym: (gym: string) => boolean,
+  sends: BoulderSend[] = [],
+): ProgressionEvent[] {
+  const gradesByDate = new Map<string, BoulderGrade[]>();
+  const add = (date: string, grades: BoulderGrade[]) => {
+    const existing = gradesByDate.get(date) ?? [];
+    gradesByDate.set(date, [...existing, ...grades.filter((grade) => order.includes(grade))]);
+  };
+
+  for (const session of boulderData.recentSessions) {
+    if (matchesGym(session.gym)) add(session.date, session.topSends);
+  }
+  for (const send of sends) {
+    if (send.sentDate) add(send.sentDate, [send.grade]);
+  }
+
+  let bestSoFar: BoulderGrade | null = null;
+  const records: ProgressionEvent[] = [];
+  for (const [date, grades] of Array.from(gradesByDate.entries()).sort(([dateA], [dateB]) => dateA.localeCompare(dateB))) {
+    const bestOnDate = topGrade(grades, order);
+    if (bestOnDate && (!bestSoFar || order.indexOf(bestOnDate) > order.indexOf(bestSoFar))) {
+      bestSoFar = bestOnDate;
+      records.push({ date, grade: bestSoFar });
+    }
+  }
+  return records;
+}
+
+function ProgressionChart({
+  events,
   order,
   title,
 }: {
-  sessions: typeof boulderData.recentSessions;
+  events: ProgressionEvent[];
   order: BoulderGrade[];
   title: string;
 }) {
-  const sorted = [...sessions].reverse();
+  if (events.length === 0) return null;
+
+  const left = 74;
+  const right = 790;
+  const top = 28;
+  const bottom = 250;
+  const maxIndex = Math.max(order.length - 1, 1);
+  const timestamps = events.map((event) => parseLocalDate(event.date).getTime());
+  const firstDate = parseLocalDate(events[0].date);
+  const lastDate = parseLocalDate(events[events.length - 1].date);
+  const firstMonth = new Date(firstDate.getFullYear(), firstDate.getMonth(), 1);
+  const endMonth = new Date(lastDate.getFullYear(), lastDate.getMonth() + 1, 1);
+  const firstTime = firstMonth.getTime();
+  const timeRange = endMonth.getTime() - firstTime;
+  const xForTime = (time: number) => left + ((time - firstTime) / timeRange) * (right - left);
+  const x = (index: number) => xForTime(timestamps[index]);
+  const monthNames = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const monthTicks: { time: number; label: string }[] = [];
+  for (let date = new Date(firstMonth); date < endMonth; date = new Date(date.getFullYear(), date.getMonth() + 1, 1)) {
+    monthTicks.push({
+      time: date.getTime(),
+      label: `${monthNames[date.getMonth()]}/${String(date.getFullYear()).slice(-2)}`,
+    });
+  }
+  const y = (grade: BoulderGrade) => bottom - (order.indexOf(grade) / maxIndex) * (bottom - top);
+  const path = events.reduce((result, event, index) => {
+    if (index === 0) return `M ${x(index)} ${y(event.grade)}`;
+    return `${result} H ${x(index)} V ${y(event.grade)}`;
+  }, "");
+
   return (
-    <div className="bg-white rounded-2xl border border-stone-200 p-5">
-      <p className="text-xs text-stone-400 uppercase tracking-wider mb-4">{title}</p>
-      <div className="flex items-end gap-1 h-24">
-        {sorted.map((s, i) => {
-          const top = getTopGrade(s.topSends, order);
-          if (!top) return <div key={i} className="flex-1" />;
-          const idx = order.indexOf(top);
-          const heightRem = 1 + (idx / Math.max(order.length - 1, 1)) * 5;
+    <div className="bg-white rounded-2xl border border-stone-200 p-5 md:p-7 min-w-0">
+      <h3 className="text-sm font-semibold text-stone-800 mb-2">{title}</h3>
+      <p className="text-xs text-stone-500 mb-4">Cada ponto marca uma nova melhor graduação.</p>
+      <div className="overflow-x-auto">
+        <svg viewBox="0 0 840 330" role="img" aria-label={`${title}: evolução do recorde`} className="w-full min-w-[700px] h-auto">
+        {order.map((grade) => {
+          const yPosition = y(grade);
           return (
-            <div key={i} className="flex-1 relative group">
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 bg-stone-900 text-white text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10">
-                {top} · {parseLocalDate(s.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })}
-              </div>
-              <div
-                className="w-full rounded-t-sm"
-                style={{ height: `${heightRem}rem`, backgroundColor: chartBarBg[top] ?? "#d6d3d1" }}
-              />
-            </div>
+            <g key={grade}>
+              <line x1={left} x2={right} y1={yPosition} y2={yPosition} stroke="#e7e5e4" />
+              <text x="60" y={yPosition + 5} textAnchor="end" fill="#57534e" fontSize="13" fontWeight="600">{grade}</text>
+            </g>
           );
         })}
+        {monthTicks.map((tick) => {
+          const tickX = xForTime(tick.time);
+          return (
+            <g key={tick.label}>
+              <line x1={tickX} x2={tickX} y1={top} y2={bottom} stroke="#f5f5f4" />
+              <text x={tickX} y="278" textAnchor="middle" fill="#57534e" fontSize="12" fontWeight="500">{tick.label}</text>
+            </g>
+          );
+        })}
+        <path d={path} fill="none" stroke="#ea580c" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+        {events.map((event, index) => {
+          const pointX = x(index);
+          const pointY = y(event.grade);
+          const labelY = pointY < top + 32 ? pointY + 30 : pointY - 15;
+          return (
+            <g key={`${event.date}-${event.grade}`}>
+              <circle cx={pointX} cy={pointY} r="7" fill="#ea580c" stroke="white" strokeWidth="3" />
+              <text x={pointX} y={labelY} textAnchor="middle" fill="#9a3412" fontSize="14" fontWeight="700">{event.grade}</text>
+              <title>{`${event.grade} · ${formatDate(event.date, true)}`}</title>
+            </g>
+          );
+        })}
+        </svg>
       </div>
-      <div className="flex justify-between mt-2">
-        <span className="text-[10px] text-stone-400">
-          {parseLocalDate(sorted[0].date).toLocaleDateString("pt-BR", { month: "short", year: "2-digit" })}
-        </span>
-        <span className="text-[10px] text-stone-400">
-          {parseLocalDate(sorted[sorted.length - 1].date).toLocaleDateString("pt-BR", { month: "short", year: "2-digit" })}
-        </span>
-      </div>
+      <p className="text-[11px] text-stone-500 mt-1">Graduação no eixo vertical · mês/ano no eixo horizontal; data exata no ponto.</p>
     </div>
   );
 }
 
-// ─── Page ─────────────────────────────────────────────────────────────────────
+function BoulderCard({
+  name,
+  grade,
+  gym,
+  imageUrl,
+  sector,
+  sentDate,
+  attempts,
+  notes,
+  status,
+}: {
+  name: string;
+  grade: BoulderGrade;
+  gym: string;
+  imageUrl?: string;
+  sector?: string;
+  sentDate?: string;
+  attempts?: number;
+  notes?: string;
+  status?: "projecting" | "archived" | "abandoned";
+}) {
+  const statusInfo = status === "projecting"
+    ? { label: "Projetando", style: "bg-amber-100 text-amber-700" }
+    : status === "archived"
+      ? { label: "Desmontado", style: "bg-slate-100 text-slate-600" }
+      : status === "abandoned"
+        ? { label: "Abandonado", style: "bg-stone-100 text-stone-600" }
+        : null;
+
+  return (
+    <article className="bg-white rounded-xl border border-stone-200 overflow-hidden flex flex-col sm:flex-row min-h-40">
+      {imageUrl ? (
+        <BoulderImageModal src={imageUrl} alt={name} />
+      ) : (
+        <div className="relative aspect-[4/3] shrink-0 bg-stone-100 sm:aspect-auto sm:min-h-40 sm:w-40">
+          <div className="absolute inset-0 flex items-center justify-center text-xs text-stone-400">Sem foto</div>
+        </div>
+      )}
+      <div className="p-4 flex-1 min-w-0 flex flex-col justify-center">
+        <div className="flex flex-wrap items-center gap-2 mb-2">
+          <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${gradeColors[grade] ?? "bg-stone-100 text-stone-600"}`}>
+            {grade}
+          </span>
+          {sector && <span className="text-xs text-stone-500">{sector}</span>}
+          {statusInfo && <span className={`text-xs px-2 py-1 rounded-full ${statusInfo.style}`}>{statusInfo.label}</span>}
+        </div>
+        <h3 className="font-semibold text-stone-900 text-sm">{name}</h3>
+        <p className="text-xs text-stone-500 mt-1">{gym}</p>
+        {attempts !== undefined && <p className="text-xs text-stone-400 mt-2">{attempts} tentativas</p>}
+        {sentDate && <p className="text-xs text-stone-400 mt-2">Mandada em {formatDate(sentDate, true)}</p>}
+        {notes && <p className="text-xs text-stone-500 mt-2 italic line-clamp-2">{notes}</p>}
+      </div>
+    </article>
+  );
+}
+
+function SendCard({ send }: { send: BoulderSend }) {
+  return (
+    <BoulderCard
+      name={send.name}
+      grade={send.grade}
+      gym={send.gym}
+      imageUrl={send.imageUrl}
+      sector={send.sector}
+      sentDate={send.sentDate}
+    />
+  );
+}
+
+function ProjectCard({ project }: { project: BoulderProject }) {
+  return (
+    <BoulderCard
+      name={project.name}
+      grade={project.grade}
+      gym={project.gym}
+      imageUrl={project.photos?.[0]}
+      sentDate={project.sentDate}
+      attempts={project.attempts}
+      notes={project.notes}
+      status={project.status === "projecting" || project.status === "archived" || project.status === "abandoned" ? project.status : undefined}
+    />
+  );
+}
 
 export default function BoulderPage() {
-  const { projects, recentSessions } = boulderData;
-  const { maxV, maxFabrica, maxTreelab, totalSends } = computeStats(boulderData);
-  const totalSessions = recentSessions.length;
-
-  const projecting = projects.filter((p) => p.status === "projecting");
-  const sent = projects.filter((p) => p.status === "sent");
-  const archived = projects.filter((p) => p.status === "archived");
-
-  const vSessions = recentSessions.filter((s) => !colorGradeGyms.includes(s.gym) && s.topSends.some((g) => vGradeOrder.includes(g)));
-  const fabricaSessions = recentSessions.filter((s) => colorGradeGyms.includes(s.gym) && s.gym.startsWith("FABRICA") && s.topSends.some((g) => colorGradeOrder.includes(g)));
-  const treelabSessions = recentSessions.filter((s) => s.gym === "Treelab - SP" && s.topSends.some((g) => treelabColorGradeOrder.includes(g)));
+  const { projects, recentSessions, sentRoutes } = boulderData;
+  const projecting = projects.filter((project) => project.status === "projecting");
+  const sentProjects = projects.filter((project) => project.status === "sent");
+  const archivedProjects = projects.filter((project) => project.status === "archived" || project.status === "abandoned");
+  const completedRoutes: BoulderSend[] = [
+    ...sentRoutes,
+    ...sentProjects.map((project) => ({
+      id: `legacy-${project.name}`,
+      name: project.name,
+      grade: project.grade,
+      gym: project.gym,
+      imageUrl: project.photos?.[0],
+      sentDate: project.sentDate,
+    })),
+  ].sort((a, b) => vGradeOrder.indexOf(b.grade) - vGradeOrder.indexOf(a.grade));
+  const vSessions = recentSessions.filter((session) => !colorGradeGyms.includes(session.gym));
+  const fabricaSessions = recentSessions.filter((session) => session.gym.startsWith("FABRICA"));
+  const treelabSessions = recentSessions.filter((session) => session.gym === "Treelab - SP");
+  const maxV = topGrade([
+    ...vSessions.flatMap((session) => session.topSends),
+    ...completedRoutes.map((send) => send.grade),
+  ], vGradeOrder);
+  const maxFabrica = topGrade(fabricaSessions.flatMap((session) => session.topSends), colorGradeOrder);
+  const maxTreelab = topGrade(treelabSessions.flatMap((session) => session.topSends), treelabColorGradeOrder);
+  const vProgression = buildProgression(vGradeOrder, (gym) => !colorGradeGyms.includes(gym), completedRoutes);
+  const fabricaProgression = buildProgression(colorGradeOrder, (gym) => gym.startsWith("FABRICA"));
+  const treelabProgression = buildProgression(treelabColorGradeOrder, (gym) => gym === "Treelab - SP");
 
   return (
     <main className="min-h-screen bg-stone-50 pt-20 pb-24 px-6">
       <div className="max-w-4xl mx-auto">
-        {/* Header */}
         <div className="mb-12">
-          <Link
-            href="/hobbies"
-            className="text-xs text-stone-400 hover:text-stone-700 transition-colors uppercase tracking-widest"
-          >
-            ← Hub
-          </Link>
+          <Link href="/hobbies" className="text-xs text-stone-400 hover:text-stone-700 transition-colors uppercase tracking-widest">← Hub</Link>
           <div className="mt-4 flex items-end gap-4">
             <span className="text-8xl font-serif text-orange-500 opacity-80 leading-none">岩</span>
             <div>
@@ -250,9 +302,8 @@ export default function BoulderPage() {
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-          <div className="bg-white rounded-2xl border border-stone-200 p-5 col-span-2 md:col-span-2">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-12">
+          <div className="bg-white rounded-2xl border border-stone-200 p-5 col-span-2">
             <p className="text-xs text-stone-400 uppercase tracking-wider mb-2">Melhores marcas</p>
             <div className="grid grid-cols-3 gap-3">
               <div>
@@ -270,140 +321,55 @@ export default function BoulderPage() {
             </div>
           </div>
           <div className="bg-white rounded-2xl border border-stone-200 p-5">
-            <p className="text-3xl font-bold text-stone-900">{totalSessions}</p>
-            <p className="text-xs text-stone-400 mt-1 tracking-wider uppercase">Sessões</p>
-          </div>
-          <div className="bg-white rounded-2xl border border-stone-200 p-5">
-            <p className="text-3xl font-bold text-stone-900">{totalSends}</p>
-            <p className="text-xs text-stone-400 mt-1 tracking-wider uppercase">Total de sends</p>
+            <p className="text-3xl font-bold text-stone-900">{completedRoutes.length}</p>
+            <p className="text-xs text-stone-400 mt-1 tracking-wider uppercase">Rotas mandadas</p>
           </div>
         </div>
 
-        {/* Progression charts */}
         <section className="mb-12">
           <h2 className="text-lg font-semibold text-stone-900 mb-4 flex items-center gap-2">
-            <span className="w-6 h-px bg-orange-400 inline-block" />
-            Progressão
+            <span className="w-6 h-px bg-orange-400 inline-block" />Evolução
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {vSessions.length > 0 && (
-              <BarChart sessions={vSessions} order={vGradeOrder} title="V-grade por sessão" />
-            )}
-            {fabricaSessions.length > 0 && (
-              <BarChart sessions={fabricaSessions} order={colorGradeOrder} title="FÁBRICA · cor por sessão" />
-            )}
-            {treelabSessions.length > 0 && (
-              <BarChart sessions={treelabSessions} order={treelabColorGradeOrder} title="Treelab · cor por sessão" />
-            )}
+          <div className="grid grid-cols-1 gap-4">
+            <ProgressionChart events={vProgression} order={vGradeOrder} title="V-grade · recorde ao longo do tempo" />
+            <ProgressionChart events={fabricaProgression} order={colorGradeOrder} title="FÁBRICA · recorde por cor" />
+            <ProgressionChart events={treelabProgression} order={treelabColorGradeOrder} title="Treelab · recorde por cor" />
           </div>
         </section>
 
-        {/* Projecting */}
         {projecting.length > 0 && (
           <section className="mb-12">
             <h2 className="text-lg font-semibold text-stone-900 mb-4 flex items-center gap-2">
-              <span className="w-6 h-px bg-orange-400 inline-block" />
-              Projetos
+              <span className="w-6 h-px bg-orange-400 inline-block" />Projetos atuais
             </h2>
-            <div className="flex flex-col gap-3">
-              {projecting.map((p) => <ProjectCard key={p.name} p={p} />)}
-            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">{projecting.map((project) => <ProjectCard key={project.name} project={project} />)}</div>
           </section>
         )}
 
-        {/* Sent */}
-        {sent.length > 0 && (
-          <section className="mb-12">
-            <h2 className="text-lg font-semibold text-stone-900 mb-4 flex items-center gap-2">
-              <span className="w-6 h-px bg-green-500 inline-block" />
-              Mandados
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {sent.map((p) => <ProjectCard key={p.name} p={p} />)}
-            </div>
-          </section>
-        )}
-
-        {/* Archived */}
-        {archived.length > 0 && (
-          <section className="mb-12">
-            <h2 className="text-lg font-semibold text-stone-900 mb-1 flex items-center gap-2">
-              <span className="w-6 h-px bg-slate-400 inline-block" />
-              Desmontados
-            </h2>
-            <p className="text-xs text-stone-400 mb-4">Projetos que foram desmontados sem conseguir mandar.</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 opacity-60">
-              {archived.map((p) => <ProjectCard key={p.name} p={p} />)}
-            </div>
-          </section>
-        )}
-
-        {/* Recent sessions */}
         <section>
           <h2 className="text-lg font-semibold text-stone-900 mb-4 flex items-center gap-2">
-            <span className="w-6 h-px bg-orange-400 inline-block" />
-            Sessões recentes
+            <span className="w-6 h-px bg-orange-400 inline-block" />Rotas mandadas
           </h2>
-          <div className="flex flex-col gap-3">
-            {recentSessions.map((s) => {
-              // Keep legacy/misrecorded V-grade sessions readable until their colors are entered.
-              const order = s.topSends.some((g) => vGradeOrder.includes(g))
-                ? vGradeOrder
-                : getGradeOrder(s.gym);
-              const groups = groupGrades(s.topSends, order);
-              return (
-                <div key={s.date} className="bg-white rounded-xl border border-stone-200 p-5">
-                  <div className="flex items-start justify-between gap-2 mb-3 flex-wrap">
-                    <div>
-                      <p className="font-medium text-stone-900 text-sm">
-                        {parseLocalDate(s.date).toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short", year: "numeric" })}
-                      </p>
-                      <p className="text-xs text-stone-400">{s.gym}</p>
-                    </div>
-                    <span className="text-xs text-stone-400 font-medium bg-stone-100 px-2 py-0.5 rounded-full shrink-0">
-                      {s.topSends.length} sends
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-2 mb-2">
-                    {groups.map(([grade, count]) => (
-                      <span key={grade} className={`text-xs font-semibold px-2 py-0.5 rounded-full ${gradeColors[grade] ?? "bg-stone-100 text-stone-600"}`}>
-                        {grade}{count > 1 ? ` ×${count}` : ""}
-                      </span>
-                    ))}
-                  </div>
-                  {s.notes && <p className="text-xs text-stone-500 italic mt-1">{s.notes}</p>}
-                  {s.videos && s.videos.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-stone-100">
-                      <p className="text-[10px] text-stone-400 uppercase tracking-wider mb-2">Vídeos</p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {s.videos.map((video) => {
-                          if (!isYouTubeUrl(video.url)) return null;
-                          return (
-                            <a
-                              key={video.url}
-                              href={video.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center gap-3 rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-stone-600 transition-colors hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700"
-                            >
-                              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-600 text-white">
-                                <Play size={14} fill="currentColor" aria-hidden="true" />
-                              </span>
-                              <span className="min-w-0">
-                                <span className="block text-xs font-medium">{video.title ?? "Assistir vídeo"}</span>
-                                <span className="block text-[10px] text-stone-400">Abrir no YouTube ↗</span>
-                              </span>
-                            </a>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+          {completedRoutes.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {completedRoutes.map((send) => <SendCard key={send.id} send={send} />)}
+            </div>
+          ) : (
+            <p className="bg-white rounded-xl border border-stone-200 p-5 text-sm text-stone-500">As rotas que você mandar vão aparecer aqui.</p>
+          )}
         </section>
+
+        {archivedProjects.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-lg font-semibold text-stone-900 mb-1 flex items-center gap-2">
+              <span className="w-6 h-px bg-slate-400 inline-block" />Desmontados
+            </h2>
+            <p className="text-xs text-stone-400 mb-4">Projetos antigos que não foram mandados.</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {archivedProjects.map((project) => <ProjectCard key={project.name} project={project} />)}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   );
