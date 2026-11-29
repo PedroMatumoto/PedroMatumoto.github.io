@@ -35,4 +35,5 @@ export const trilhasData: Trail[] = [
   { slug: "mirante-janela",             name: "Mirante Janela - Chapada dos Veadeiros",                 distanceKm: 8.08,  elevationM: 329,  difficulty: "MODERADO",done: false,  region: "Chapada dos Veadeiros, GO",        coords: [-46.1060, -23.6350], gpx: "/gpx/trilha-mirante-da-janela.gpx", photos: [] },
   { slug: "pico-rinoceronte",             name: "Pico do Rinoceronte",                 distanceKm: 6.68,  elevationM: 324,  difficulty: "FÁCIL",done: false,  region: "Pico do Rinoceronte, SC",        coords: [-46.1060, -23.6350], gpx: "/gpx/pico-do-rinoceronte.gpx", photos: [] },
   { slug: "vale-do-pati",             name: "Vale do Pati",                 distanceKm: 75.21,  elevationM: 2858,  difficulty: "DIFÍCIL",done: false,  region: "Vale do Pati, BA",        coords: [-46.1060, -23.6350], gpx: "/gpx/vale-do-pati-5-dias.gpx", photos: [] },
+  { slug: "trilha-7-praias-ubatuba", name: "Trilha das 7 Praias de Ubatuba", distanceKm: 11.15, elevationM: 675, difficulty: "MODERADO", done: true, region: "Ubatuba, SP", coords: [-45.167211, -23.527011], gpx: "/gpx/trilha-das-7-praias-de-ubatuba.gpx" },
 ];
