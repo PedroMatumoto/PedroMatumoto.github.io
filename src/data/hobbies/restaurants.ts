@@ -328,9 +328,9 @@ export const restaurantesData: Restaurant[] = [
         name: "Coffee Lab",
         location: "Vila Madalena, São Paulo, SP",
         cuisine: ["Café"],
-        status: "want",
-        rating: 0,
-        highlight: ""
+        status: "visited",
+        rating: 5,
+        highlight: "Café microlote muito bom, Combo de capuccino bom e pão de queijo bem suave, ideal para café da manhã. Cheio, talvez precise esperar para sentar. Atendentes bem atenciosos"
     },
     {
         slug: "coffee-selfie",
@@ -940,9 +940,17 @@ export const restaurantesData: Restaurant[] = [
         name: "Mizzica",
         location: "Mooca, São Paulo, SP",
         cuisine: ["Italiana"],
-        status: "want",
-        rating: 0,
-        highlight: ""
+        status: "visited",
+        rating: 4,
+        highlight: "Pratos bem servidos, bom custo-benefício, bom atendimento, ambiente agradável",
+        priceRange: 2,
+        dishes: [
+            {
+            name: "Cavatelli ao Ragù de Carne",
+            photo: "/images/food/mizzica.jpg",
+            notes: "Bom, mas bem gorduroso."
+            }
+        ],
     },
     {
         slug: "moah-restaurante",
@@ -1567,5 +1575,56 @@ export const restaurantesData: Restaurant[] = [
         status: "want",
         rating: 0,
         highlight: ""
+    },
+    {
+        slug: "yamaga",
+        name: "Yamaga",
+        location: "Liberdade, São Paulo, SP",
+        cuisine: ["Japonesa"],
+        status: "visited",
+        rating: 5,
+        highlight: "Restaurante japonês tradicional, com pratos autênticos e saborosos. Combo muito",
+        priceRange: 3,
+        dishes: [
+            {
+            name: "Combo Yamaga",
+            photo: "/images/food/Yamaga.jpg",
+            notes: "O combo é muito bem servido, com uma variedade de pratos que incluem sushi, sashimi e outros acompanhamentos."
+            }
+        ],
+    },
+    {
+        slug: "hi-pokee",
+        name: "Hi Pokee",
+        location: "Paulista, São Paulo, SP",
+        cuisine: ["Havaiana"],
+        status: "visited",
+        rating: 4,
+        highlight: "Poke bom, mas um pouco caro demais, quantidade ok de comida, bom atendimento, ambiente agradável",
+        priceRange: 2,
+        dishes: [
+            {
+            name: "Poke Salmão Spicy",
+            photo: "/images/food/hipokee.jpg",
+            notes: ""
+            }
+        ],
+    },
+    {
+        slug: "braz",
+        name: "Bráz",
+        location: "Higienópolis, São Paulo, SP",
+        cuisine: ["Pizzaria"],
+        status: "visited",
+        rating: 5,
+        highlight: "Pizzaria tradicional, com pizzas saborosas e bem preparadas, bom atendimento e ambiente agradável, com um pouco de fila com mais de 2 pessoas, uns 30/40 minutos de espera, mas vale a pena.",
+        priceRange: 3,
+        dishes: [
+            {
+            name: "Pizza Top 50",
+            photo: "/images/food/braz.jpg",
+            notes: "No cardápio parace muito queijo, mas tudo bem equilibrado, com uma boa quantidade de molho de tomate e ingredientes frescos. A massa é fina e crocante, com uma borda levemente crocante e saborosa. Azeite MUITO bom"
+            }
+        ],
     },
 ];
