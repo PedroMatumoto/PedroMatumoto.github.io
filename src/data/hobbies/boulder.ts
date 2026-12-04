@@ -105,6 +105,20 @@ export const boulderData = {
       photos: ["/images/bouldering/projects/d85d306c-0c59-4ff4-af2f-d8ca4f78a67a.jpg"],
     },
     {
+      name: "Vermelho",
+      grade: "V3",
+      gym: "República dos Macacos - SP",
+      status: "projecting",
+      photos: ["/images/bouldering/projects/a1d7cda6-6f92-4d12-9536-4ba558b112f4.jpg"],
+    },
+    {
+      name: "Preto (Frente)",
+      grade: "V3",
+      gym: "República dos Macacos - SP",
+      status: "projecting",
+      photos: ["/images/bouldering/projects/bc08d57e-ef22-4b91-8bd4-1b5b1b974ed1.jpg"],
+    },
+    {
       name: "Slab vermelho",
       grade: "Azul",
       gym: "FABRICA Escalada Vila - SP",
